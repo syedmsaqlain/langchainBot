@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>LangChain Support Bot</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f9f9f9;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    header {
+      background: #2c3e50;
+      color: white;
+      padding: 20px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      flex-shrink: 0;
+    }
+
+    #chat-container {
+      margin-top: 10px;
+      width: 80%;
+      max-width: 800px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      overflow: hidden;
+    }
+
+    #chatbox {
+      flex-grow: 1;
+      padding: 15px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      background: #f4f6f8;
+    }
+
+    .message {
+      margin: 10px 0;
+      padding: 10px 15px;
+      border-radius: 15px;
+      max-width: 75%;
+      line-height: 1.4;
+      word-wrap: break-word;
+    }
+
+    .user {
+      background: #3498db;
+      color: white;
+      align-self: flex-start;
+    }
+
+    .response {
+      background: #2ecc71;
+      color: white;
+      align-self: flex-end;
+    }
+
+    #input-area {
+      display: flex;
+      padding: 10px;
+      background: #ecf0f1;
+      border-top: 1px solid #ddd;
+      flex-shrink: 0;
+      align-items: center;
+      gap: 10px;
+    }
+
+    #question {
+      flex: 1;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      background: #3498db;
+      color: white;
+      font-size: 14px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #2980b9;
+    }
+
+    select {
+      padding: 8px;
+      font-size: 14px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>LangChain Support Bot</h1>
+    <p>Powered by Static Rules + RAG Model + LLM (Gemini)</p>
+  </header>
+
+  <div id="chat-container">
+    <div id="chatbox"></div>
+    <div id="input-area">
+      <input type="text" id="question" placeholder="Type your message here...">
+      <button id="ask-btn">Ask</button>
+      <button id="voice-btn">🎤 Speak</button>
+      <select id="lang-select">
+        <option value="en-US">English</option>
+        <option value="ur-PK">Urdu</option>
+        <option value="es-ES">Spanish</option>
+      </select>
+    </div>
+  </div>
+
+  <script>
+    const chatbox = document.getElementById("chatbox");
+    const askBtn = document.getElementById("ask-btn");
+    const voiceBtn = document.getElementById("voice-btn");
+    const questionInput = document.getElementById("question");
+    const langSelect = document.getElementById("lang-select");
+
+    let recognition = null;
+
+    function appendMessage(text, cls){
+      const div = document.createElement("div");
+      div.className = "message " + cls;
+      div.innerText = text;
+      chatbox.appendChild(div);
+      chatbox.scrollTop = chatbox.scrollHeight;
+    }
+
+    // Text query
+    async function ask(text){
+      const q = text || questionInput.value.trim();
+      if(!q) return;
+      if(!text) questionInput.value = ""; // clear typed input
+      appendMessage("User: " + q, "user");
+
+      try{
+        const res = await fetch("http://localhost:8000/chat", {
+          method:"POST",
+          headers:{"Content-Type":"application/json"},
+          body:JSON.stringify({question:q})
+        });
+        const data = await res.json();
+        appendMessage("Response: " + data.answer, "response");
+      }catch{
+        appendMessage("Response: [Error connecting to server]", "response");
+      }
+    }
+
+    askBtn.onclick = () => ask();
+    questionInput.addEventListener("keypress", (e) => {
+      if(e.key === "Enter"){ e.preventDefault(); ask(); }
+    });
+
+    // Voice recognition setup
+    if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window){
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      recognition = new SpeechRecognition();
+      recognition.continuous = false;
+      recognition.interimResults = false;
+
+      recognition.onresult = async (event) => {
+        const transcript = event.results[0][0].transcript;
+        await ask(transcript); // send directly
+      };
+
+      recognition.onend = () => { console.log("Stopped listening"); };
+
+    } else {
+      voiceBtn.disabled = true;
+      console.warn("Speech Recognition API not supported in this browser.");
+    }
+
+    voiceBtn.onclick = () => {
+      if(recognition){
+        recognition.lang = langSelect.value;
+        recognition.start();
+      }
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+Q: What services do you offer?
+A: We provide AI-powered customer support solutions, chatbots, and data analytics.
+
+Q: Do you provide installation help?
+A: Yes, our team can help you set up and integrate the solution.
+
+Q: Can your chatbot integrate with third-party applications?
+A: Yes, our chatbot can integrate with CRM systems, helpdesk software, and communication platforms.
+
+Q: Do you offer cloud-based solutions?
+A: Yes, we provide both cloud-hosted and on-premise deployment options.
+
+Q: Is my data secure with your platform?
+A: Absolutely. We follow industry-standard encryption and compliance protocols to ensure data security.
+
+Q: How do I train the chatbot on my company data?
+A: You can upload FAQs, documents, and knowledge base articles, and the chatbot will learn from them.
+
+Q: Do you provide multilingual support?
+A: Yes, our chatbot can handle multiple languages for global businesses.
+
+Q: Can I customize the chatbot’s appearance?
+A: Yes, you can personalize its name, avatar, and theme to match your brand identity.
+
+Q: What kind of analytics do you provide?
+A: We provide reports on customer interactions, sentiment analysis, and chatbot performance metrics.
+
+Q: How much does your service cost?
+A: Our pricing depends on the plan you choose—starter, professional, or enterprise.
+
+Q: Do you offer a free trial?
+A: Yes, we provide a 14-day free trial with access to all major features.
+
+Q: What industries do you serve?
+A: We serve e-commerce, healthcare, finance, education, and many other industries.
+
+Q: Can your chatbot handle voice queries?
+A: Yes, we support both text and voice interactions.
+
+Q: Do you provide 24/7 customer support?
+A: Yes, our support team is available around the clock.
+
+Q: How many users can interact with the chatbot at once?
+A: Our system supports unlimited concurrent conversations, depending on your plan.
+
+Q: Can your chatbot escalate conversations to a human agent?
+A: Yes, it can seamlessly transfer chats to a live agent when needed.
+
+Q: Do you provide API access?
+A: Yes, we offer APIs for developers to customize and extend functionalities.
+
+Q: What happens if the chatbot doesn’t know the answer?
+A: The chatbot will provide fallback responses or escalate to a human agent.
+
+Q: Can I monitor conversations in real time?
+A: Yes, you can track and manage conversations through the admin dashboard.
+
+Q: How often do you update the platform?
+A: We release regular updates to improve features, security, and performance.
+
+Q: Do you support integration with social media platforms?
+A: Yes, our chatbot can connect with Facebook Messenger, WhatsApp, and other social channels.
+
+Q: Can I restrict chatbot access to certain users or regions?
+A: Yes, you can configure access controls and restrictions.
+
+Q: Do you provide training for my team?
+A: Yes, we provide onboarding sessions and training resources for your staff.
+
+Q: How scalable is your solution?
+A: Our platform is designed to scale with your business, from small teams to large enterprises.

@@ -1,0 +1,15 @@
+cd backend
+python -m venv .venv
+. .venv/Scripts/activate  # Windows
+pip install -r requirements.txt
+copy ..\.env.example .env   # then edit .env with your OPENAI_API_KEY
+python ingest.py            # builds FAISS vector store
+uvicorn app:app --reload --port 8000
+
+Open frontend/index.html in your browser (double-click).
+
+It calls http://localhost:8000/chat.
+
+for app.jsx
+
+npm start
